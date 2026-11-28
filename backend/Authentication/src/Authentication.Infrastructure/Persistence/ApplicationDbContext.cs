@@ -13,8 +13,6 @@ internal class ApplicationDbContext(DbContextOptions<ApplicationDbContext> optio
 
     public DbSet<Role> Roles => Set<Role>();
 
-    public DbSet<UserSession> UserSessions => Set<UserSession>();
-
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
     public Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken ct = default)

@@ -16,9 +16,14 @@ internal class UserConfiguration : IEntityTypeConfiguration<User>
             .HasForeignKey(u => u.RoleId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasMany(u => u.Sessions)
-            .WithOne(s => s.User)
-            .HasForeignKey(s => s.UserId)
+        builder.HasMany(u => u.RefreshTokens)
+            .WithOne(rt => rt.User)
+            .HasForeignKey(rt => rt.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasMany(u => u.EmailConfirmationTokens)
+            .WithOne(et => et.User)
+            .HasForeignKey(et => et.UserId)
             .OnDelete(DeleteBehavior.Cascade);
     }
 }

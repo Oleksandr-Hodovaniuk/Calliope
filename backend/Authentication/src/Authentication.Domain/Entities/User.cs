@@ -11,6 +11,6 @@ public class User : BaseEntity
     public bool IsActive { get; set; } = true;
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
     public DateTimeOffset? UpdatedAt { get; set; }
-    public ICollection<UserSession> Sessions { get; set; } = [];
     public ICollection<EmailConfirmationToken> EmailConfirmationTokens { get; set; } = [];
+    public ICollection<RefreshToken> RefreshTokens { get; set; } = [];
 }

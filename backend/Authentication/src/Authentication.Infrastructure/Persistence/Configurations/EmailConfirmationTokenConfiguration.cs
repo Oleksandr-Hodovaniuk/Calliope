@@ -10,10 +10,5 @@ internal class EmailConfirmationTokenConfiguration : IEntityTypeConfiguration<Em
     {
         builder.HasIndex(t => t.TokenHash)
             .IsUnique();
-
-        builder.HasOne(t => t.User)
-            .WithMany(u => u.EmailConfirmationTokens)
-            .HasForeignKey(t => t.UserId)
-            .OnDelete(DeleteBehavior.Cascade);
     }
 }
