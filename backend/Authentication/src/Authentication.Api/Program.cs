@@ -1,5 +1,4 @@
 using Authentication.Api;
-using Authentication.Api.Extensions;
 using Authentication.Infrastructure;
 using DotNetEnv;
 
@@ -14,8 +13,6 @@ builder.Services
     .AddInfrastructureServices(builder.Configuration);
 
 var app = builder.Build();
-
-await app.InitialiseDatabaseAsync();
 
 // Configure the HTTP request pipeline.
 
