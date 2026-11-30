@@ -27,8 +27,7 @@ internal static class PersistenceConfiguration
 
         if (!int.TryParse(portValue, out var port) || port <= 0 || port > 65535)
         {
-            throw new InvalidOperationException(
-                "DB_PORT is missing or invalid.");
+            throw new InvalidOperationException($"Port {portValue} is missing or invalid.");
         }
 
         var connectionString = new NpgsqlConnectionStringBuilder
@@ -43,8 +42,6 @@ internal static class PersistenceConfiguration
         services.AddDbContext<ApplicationDbContext>(opt => opt.UseNpgsql(connectionString));
 
         services.AddScoped<IApplicationDbContext>(sp => sp.GetRequiredService<ApplicationDbContext>());
-
-        //services.AddScoped<IApplicationDbContextInitialiser, ApplicationDbContextInitialiser>();
 
         return services;
     }

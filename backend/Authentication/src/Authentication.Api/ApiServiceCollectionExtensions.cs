@@ -1,6 +1,6 @@
 ﻿namespace Authentication.Api;
 
-public static class DependencyInjection
+public static class ApiServiceCollectionExtensions
 {
     public static IServiceCollection AddApiServices(this IServiceCollection services)
     {
