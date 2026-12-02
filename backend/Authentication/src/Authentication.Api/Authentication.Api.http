@@ -9,3 +9,7 @@ Content-Type: application/json
 }
 
 ###
+
+GET {{Authentication.Api_HostAddress}}/api/users
+
+###
