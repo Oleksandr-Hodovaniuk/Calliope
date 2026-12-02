@@ -1,6 +1,11 @@
-@Authentication.Api_HostAddress = http://localhost:5181
+@Authentication.Api_HostAddress = https://localhost:7120
 
-GET {{Authentication.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{Authentication.Api_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "email": "test@gmail.com",
+  "password": "testPassword"
+}
 
 ###

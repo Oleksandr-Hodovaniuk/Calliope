@@ -1,4 +1,5 @@
 using Authentication.Api;
+using Authentication.Application;
 using Authentication.Infrastructure;
 using DotNetEnv;
 
@@ -10,6 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services
     .AddApiServices()
+    .AddApplicationServices()
     .AddInfrastructureServices(builder.Configuration);
 
 var app = builder.Build();
