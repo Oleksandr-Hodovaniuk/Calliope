@@ -45,13 +45,26 @@ internal class RegisterUserHadnler(IApplicationDbContext _context, IPasswordHash
 
         var emailConfirmationToken = new EmailConfirmationToken
         {
-            TokenHash = _tokenGenerator.Hash(emailToken)
+            TokenHash = _tokenGenerator.Hash(emailToken),
+            ExpiresAt = DateTimeOffset.UtcNow.AddHours(24)    
         };
+
+        user.EmailConfirmationTokens.Add(emailConfirmationToken);
 
         _context.Users.Add(user);
         await _context.SaveChangesAsync(ct);
 
-        await _mailSender.SendAsync(new EmailMessage("s.godovanuk@gmail.com", "Email confirmation", "<b>HELLO!</b>"), ct);
+        await _mailSender.SendAsync(
+            new EmailMessage(
+                request.Dto.Email,
+                "Email confirmation",
+                $"""
+                <b>Hello! Here is your email confirmation token:</b>
+                <h1 style="font-size: 28px; font-weight: bold;">
+                    {emailToken}
+                </h1>
+                """),
+           ct);
 
         return new RegisterResponseDto(user.Id);
     } 
