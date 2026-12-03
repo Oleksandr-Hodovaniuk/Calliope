@@ -4,8 +4,8 @@ POST {{Authentication.Api_HostAddress}}/api/users
 Content-Type: application/json
 
 {
-  "email": "test@gmail.com",
-  "password": "testPassword"
+  "email": "wqeqweqweqweqw@gmail.com",
+  "password": "qweqweqweqeqw"
 }
 
 ###

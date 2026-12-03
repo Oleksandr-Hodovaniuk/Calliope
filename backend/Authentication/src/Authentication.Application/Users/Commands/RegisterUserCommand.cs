@@ -1,4 +1,5 @@
-﻿using Authentication.Application.Exceptions;
+﻿using Authentication.Application.Common.Models;
+using Authentication.Application.Exceptions;
 using Authentication.Application.Interfaces;
 using Authentication.Application.Users.Dtos;
 using Authentication.Domain.Entities;
@@ -12,7 +13,7 @@ namespace Authentication.Application.Users.Commands;
 
 public record RegisterUserCommand(CreateUserDto Dto) : IRequest<RegisterResponseDto>;
 
-internal class RegisterUserHadnler(IApplicationDbContext _context, IPasswordHasher<User> _passwordHasher)
+internal class RegisterUserHadnler(IApplicationDbContext _context, IPasswordHasher<User> _passwordHasher, ITokenGenerator _tokenGenerator, IMailSender _mailSender)
     : IRequestHandler<RegisterUserCommand, RegisterResponseDto>
 {
     public async Task<RegisterResponseDto> Handle(RegisterUserCommand request, CancellationToken ct = default)
@@ -40,8 +41,17 @@ internal class RegisterUserHadnler(IApplicationDbContext _context, IPasswordHash
 
         user.PasswordHash = _passwordHasher.HashPassword(user, request.Dto.Password);
 
+        var emailToken = _tokenGenerator.Generate();
+
+        var emailConfirmationToken = new EmailConfirmationToken
+        {
+            TokenHash = _tokenGenerator.Hash(emailToken)
+        };
+
         _context.Users.Add(user);
         await _context.SaveChangesAsync(ct);
+
+        await _mailSender.SendAsync(new EmailMessage("s.godovanuk@gmail.com", "Email confirmation", "<b>HELLO!</b>"), ct);
 
         return new RegisterResponseDto(user.Id);
     } 

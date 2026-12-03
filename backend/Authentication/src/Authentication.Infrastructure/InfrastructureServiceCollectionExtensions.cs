@@ -1,4 +1,5 @@
 ﻿using Authentication.Application.Interfaces;
+using Authentication.Infrastructure.Email;
 using Authentication.Infrastructure.Persistence;
 using Authentication.Infrastructure.Services;
 using Microsoft.Extensions.Configuration;
@@ -13,6 +14,13 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddPersistence(configuration);
 
         services.AddSingleton<ITokenGenerator, TokenGenerator>();
+
+        services.AddOptions<SmtpSettings>()
+            .Bind(configuration.GetSection("Smtp"))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddScoped<IMailSender, SmtpMailSender>();
 
         return services;
     }
