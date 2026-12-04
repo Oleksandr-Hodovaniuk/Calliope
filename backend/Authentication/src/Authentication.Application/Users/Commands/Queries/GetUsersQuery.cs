@@ -1,4 +1,4 @@
-﻿using Authentication.Application.Common.Interfaces;
+﻿using Authentication.Application.Interfaces;
 using Authentication.Application.Users.Dtos;
 using MediatR;
 using Microsoft.EntityFrameworkCore;

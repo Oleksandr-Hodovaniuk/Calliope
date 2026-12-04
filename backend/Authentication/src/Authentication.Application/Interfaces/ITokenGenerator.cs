@@ -1,4 +1,4 @@
-﻿namespace Authentication.Application.Common.Interfaces;
+﻿namespace Authentication.Application.Interfaces;
 
 public interface ITokenGenerator
 {

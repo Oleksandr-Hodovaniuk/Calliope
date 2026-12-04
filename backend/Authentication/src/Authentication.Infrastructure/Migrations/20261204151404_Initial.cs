@@ -12,6 +12,22 @@ namespace Authentication.Infrastructure.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
+                name: "OutboxMessages",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
+                    Type = table.Column<string>(type: "text", nullable: false),
+                    Content = table.Column<string>(type: "text", nullable: false),
+                    CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
+                    ProcessedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: true),
+                    RetryCount = table.Column<int>(type: "integer", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_OutboxMessages", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Roles",
                 columns: table => new
                 {
@@ -49,7 +65,7 @@ namespace Authentication.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "EmailConfirmationToken",
+                name: "EmailConfirmationTokens",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -61,9 +77,9 @@ namespace Authentication.Infrastructure.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_EmailConfirmationToken", x => x.Id);
+                    table.PrimaryKey("PK_EmailConfirmationTokens", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_EmailConfirmationToken_Users_UserId",
+                        name: "FK_EmailConfirmationTokens_Users_UserId",
                         column: x => x.UserId,
                         principalTable: "Users",
                         principalColumn: "Id",
@@ -94,15 +110,20 @@ namespace Authentication.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_EmailConfirmationToken_TokenHash",
-                table: "EmailConfirmationToken",
+                name: "IX_EmailConfirmationTokens_TokenHash",
+                table: "EmailConfirmationTokens",
                 column: "TokenHash",
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_EmailConfirmationToken_UserId",
-                table: "EmailConfirmationToken",
+                name: "IX_EmailConfirmationTokens_UserId",
+                table: "EmailConfirmationTokens",
                 column: "UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_OutboxMessages_ProcessedAt",
+                table: "OutboxMessages",
+                column: "ProcessedAt");
 
             migrationBuilder.CreateIndex(
                 name: "IX_RefreshTokens_TokenHash",
@@ -137,7 +158,10 @@ namespace Authentication.Infrastructure.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "EmailConfirmationToken");
+                name: "EmailConfirmationTokens");
+
+            migrationBuilder.DropTable(
+                name: "OutboxMessages");
 
             migrationBuilder.DropTable(
                 name: "RefreshTokens");

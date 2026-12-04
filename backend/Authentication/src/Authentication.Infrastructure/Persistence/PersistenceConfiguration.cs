@@ -1,4 +1,4 @@
-﻿using Authentication.Application.Common.Interfaces;
+﻿using Authentication.Application.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;

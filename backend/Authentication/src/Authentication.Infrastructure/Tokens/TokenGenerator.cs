@@ -1,9 +1,9 @@
-﻿using Authentication.Application.Common.Interfaces;
+﻿using Authentication.Application.Interfaces;
 using System.Buffers.Text;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace Authentication.Infrastructure.Services;
+namespace Authentication.Infrastructure.Tokens;
 
 internal class TokenGenerator : ITokenGenerator
 {

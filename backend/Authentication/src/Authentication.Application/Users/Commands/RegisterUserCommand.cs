@@ -1,17 +1,18 @@
-﻿using Authentication.Application.Common.Interfaces;
-using Authentication.Application.Common.Models;
-using Authentication.Application.Exceptions;
+﻿using Authentication.Application.Exceptions;
+using Authentication.Application.Interfaces;
+using Authentication.Application.Models;
 using Authentication.Application.Users.Dtos;
 using Authentication.Domain.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
 
 namespace Authentication.Application.Users.Commands;
 
 public record RegisterUserCommand(CreateUserDto Dto) : IRequest<RegisterResponseDto>;
 
-internal class RegisterUserHadnler(IApplicationDbContext _context, IPasswordHasher<User> _passwordHasher, ITokenGenerator _tokenGenerator, IMailSender _mailSender)
+internal class RegisterUserHadnler(IApplicationDbContext _context, IPasswordHasher<User> _passwordHasher, ITokenGenerator _tokenGenerator)
     : IRequestHandler<RegisterUserCommand, RegisterResponseDto>
 {
     public async Task<RegisterResponseDto> Handle(RegisterUserCommand request, CancellationToken ct = default)
@@ -44,25 +45,31 @@ internal class RegisterUserHadnler(IApplicationDbContext _context, IPasswordHash
         var emailConfirmationToken = new EmailConfirmationToken
         {
             TokenHash = _tokenGenerator.Hash(emailToken),
-            ExpiresAt = DateTimeOffset.UtcNow.AddHours(24)    
+            ExpiresAt = DateTimeOffset.UtcNow.AddMinutes(30)    
         };
 
         user.EmailConfirmationTokens.Add(emailConfirmationToken);
 
-        _context.Users.Add(user);
-        await _context.SaveChangesAsync(ct);
+        var email = new EmailMessage(
+           request.Dto.Email,
+           "Email confirmation",
+           $"""
+            <b>Hello! Here is your email confirmation token:</b>
+            <h1 style="font-size: 28px; font-weight: bold;">
+                {emailToken}
+            </h1>
+            """);
 
-        await _mailSender.SendAsync(
-            new EmailMessage(
-                request.Dto.Email,
-                "Email confirmation",
-                $"""
-                <b>Hello! Here is your email confirmation token:</b>
-                <h1 style="font-size: 28px; font-weight: bold;">
-                    {emailToken}
-                </h1>
-                """),
-           ct);
+        _context.Users.Add(user);
+        _context.OutboxMessages.Add(new OutboxMessage
+        {
+            Id = Guid.CreateVersion7(),
+            Type = nameof(EmailMessage),
+            Content = JsonSerializer.Serialize(email),
+            CreatedAt = DateTimeOffset.UtcNow
+        });
+
+        await _context.SaveChangesAsync(ct);
 
         return new RegisterResponseDto(user.Id);
     } 

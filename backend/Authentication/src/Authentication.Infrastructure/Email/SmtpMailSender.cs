@@ -1,5 +1,5 @@
-﻿using Authentication.Application.Common.Interfaces;
-using Authentication.Application.Common.Models;
+﻿using Authentication.Application.Interfaces;
+using Authentication.Application.Models;
 using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
@@ -8,7 +8,7 @@ using MimeKit;
 
 namespace Authentication.Infrastructure.Email;
 
-internal class SmtpMailSender(IOptions<SmtpOptions> options) : IMailSender
+internal class SmtpMailSender(IOptions<SmtpOptions> options) : IEmailSender
 {
     private readonly SmtpOptions _settings = options.Value;
 

@@ -1,7 +1,7 @@
-﻿using Authentication.Application.Common.Interfaces;
+﻿using Authentication.Application.Interfaces;
 using Authentication.Infrastructure.Email;
 using Authentication.Infrastructure.Persistence;
-using Authentication.Infrastructure.Services;
+using Authentication.Infrastructure.Tokens;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Authentication.Infrastructure;
@@ -19,7 +19,9 @@ public static class InfrastructureServiceCollectionExtensions
             .ValidateDataAnnotations()
             .ValidateOnStart();
 
-        services.AddScoped<IMailSender, SmtpMailSender>();
+        services.AddScoped<IEmailSender, SmtpMailSender>();
+
+        services.AddHostedService<OutboxEmailSender>();
 
         return services;
     }
