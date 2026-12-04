@@ -1,6 +1,6 @@
 ﻿using Authentication.Application.Common.Models;
 
-namespace Authentication.Application.Interfaces;
+namespace Authentication.Application.Common.Interfaces;
 
 public interface IMailSender
 {

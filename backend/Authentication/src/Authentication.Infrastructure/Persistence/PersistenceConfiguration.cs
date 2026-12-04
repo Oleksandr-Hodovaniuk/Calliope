@@ -1,45 +1,36 @@
-﻿using Authentication.Application.Interfaces;
+﻿using Authentication.Application.Common.Interfaces;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Npgsql;
 
 namespace Authentication.Infrastructure.Persistence;
 
 internal static class PersistenceConfiguration
 {
-    public static IServiceCollection AddPersistence(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddPersistence(this IServiceCollection services)
     {
-        var host = configuration["AUTHENTICATION_DB_HOST"];
-        var portValue = configuration["AUTHENTICATION_DB_PORT"];
-        var database = configuration["AUTHENTICATION_DB_NAME"];
-        var username = configuration["AUTHENTICATION_DB_USER"];
-        var password = configuration["AUTHENTICATION_DB_PASSWORD"];
+        services
+            .AddOptions<DatabaseOptions>()
+            .BindConfiguration("Authentication")
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
 
-        if (string.IsNullOrWhiteSpace(host) ||
-            string.IsNullOrWhiteSpace(database) ||
-            string.IsNullOrWhiteSpace(username) ||
-            string.IsNullOrWhiteSpace(password))
+        services.AddDbContext<ApplicationDbContext>((serviceProvider, options) =>
         {
-            throw new InvalidOperationException(
-                "Database configuration is incomplete.");
-        }
+            var dbOptions = serviceProvider
+                .GetRequiredService<IOptions<DatabaseOptions>>()
+                .Value;
 
-        if (!int.TryParse(portValue, out var port) || port <= 0 || port > 65535)
-        {
-            throw new InvalidOperationException($"Port {portValue} is missing or invalid.");
-        }
+            var connectionString =
+                $"Host={dbOptions.Host};" +
+                $"Port={dbOptions.Port};" +
+                $"Database={dbOptions.Name};" +
+                $"Username={dbOptions.User};" +
+                $"Password={dbOptions.Password}";
 
-        var connectionString = new NpgsqlConnectionStringBuilder
-        {
-            Host = host,
-            Port = port,
-            Database = database,
-            Username = username,
-            Password = password
-        }.ConnectionString;
-
-        services.AddDbContext<ApplicationDbContext>(opt => opt.UseNpgsql(connectionString));
+            options.UseNpgsql(connectionString);
+        });
 
         services.AddScoped<IApplicationDbContext>(sp => sp.GetRequiredService<ApplicationDbContext>());
 

@@ -1,13 +1,11 @@
-﻿using Authentication.Application.Common.Models;
+﻿using Authentication.Application.Common.Interfaces;
+using Authentication.Application.Common.Models;
 using Authentication.Application.Exceptions;
-using Authentication.Application.Interfaces;
 using Authentication.Application.Users.Dtos;
 using Authentication.Domain.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using System.Security.Authentication;
 
 namespace Authentication.Application.Users.Commands;
 

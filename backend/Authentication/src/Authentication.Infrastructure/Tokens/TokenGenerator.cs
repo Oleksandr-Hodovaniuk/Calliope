@@ -1,4 +1,4 @@
-﻿using Authentication.Application.Interfaces;
+﻿using Authentication.Application.Common.Interfaces;
 using System.Buffers.Text;
 using System.Security.Cryptography;
 using System.Text;

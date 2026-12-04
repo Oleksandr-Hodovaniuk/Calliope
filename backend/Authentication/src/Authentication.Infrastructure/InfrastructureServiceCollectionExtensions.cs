@@ -1,22 +1,21 @@
-﻿using Authentication.Application.Interfaces;
+﻿using Authentication.Application.Common.Interfaces;
 using Authentication.Infrastructure.Email;
 using Authentication.Infrastructure.Persistence;
 using Authentication.Infrastructure.Services;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Authentication.Infrastructure;
 
 public static class InfrastructureServiceCollectionExtensions
 {
-    public static IServiceCollection AddInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddInfrastructureServices(this IServiceCollection services)
     {
-        services.AddPersistence(configuration);
+        services.AddPersistence();
 
         services.AddSingleton<ITokenGenerator, TokenGenerator>();
 
-        services.AddOptions<SmtpSettings>()
-            .Bind(configuration.GetSection("Smtp"))
+        services.AddOptions<SmtpOptions>()
+            .BindConfiguration("Smtp")
             .ValidateDataAnnotations()
             .ValidateOnStart();
 

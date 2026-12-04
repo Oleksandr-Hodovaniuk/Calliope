@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 
-namespace Authentication.Application.Interfaces;
+namespace Authentication.Application.Common.Interfaces;
 
 public interface IApplicationDbContext
 {

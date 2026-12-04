@@ -1,4 +1,4 @@
-﻿using Authentication.Application.Interfaces;
+﻿using Authentication.Application.Common.Interfaces;
 using Authentication.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;

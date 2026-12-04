@@ -1,5 +1,5 @@
-﻿using Authentication.Application.Common.Models;
-using Authentication.Application.Interfaces;
+﻿using Authentication.Application.Common.Interfaces;
+using Authentication.Application.Common.Models;
 using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
@@ -8,9 +8,9 @@ using MimeKit;
 
 namespace Authentication.Infrastructure.Email;
 
-internal class SmtpMailSender(IOptions<SmtpSettings> options) : IMailSender
+internal class SmtpMailSender(IOptions<SmtpOptions> options) : IMailSender
 {
-    private readonly SmtpSettings _settings = options.Value;
+    private readonly SmtpOptions _settings = options.Value;
 
     public async Task SendAsync(EmailMessage message, CancellationToken ct = default)
     {
